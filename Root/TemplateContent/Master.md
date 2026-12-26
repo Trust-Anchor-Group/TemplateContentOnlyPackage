@@ -15,7 +15,7 @@ Icon: /favicon.ico
 	* [Authenticated (Admin)](ContentAdmin.md)
 * [Placeholder](#)
 * [%Title]
-* {{exists(QuickLoginUser)?]][<img id='userAvatar' alt="((QuickLoginUser.UserName))" with="40" height="40" src="((QuickLoginUser.AvatarUrl))?Width=40&Height=40"/> ((QuickLoginUser.UserName))](#)
+* {{exists(QuickLoginUser)?]][<img id='userAvatar' alt="((HtmlAttributeEncode(QuickLoginUser.UserName) ))" with="40" height="40" src="((HtmlAttributeEncode(QuickLoginUser.AvatarUrl) ))?Width=40&Height=40"/> ((MarkdownEncode(QuickLoginUser.UserName) ))](#)
 	* [Logout](/TemplateContent/LogOut.md)[[ : ]]<a href="/TemplateContent/Login.md?from=((UrlEncode(Request.Header.GetURL() ) ))">Login</a>[[}}
 * [Help](#)
 	* [Documentation](https://lab.tagroot.io/Documentation/Index.md)

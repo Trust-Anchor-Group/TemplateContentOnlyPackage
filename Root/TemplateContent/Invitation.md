@@ -72,7 +72,7 @@ try
 )
 catch
 (
-	]]<p class="error">((Exception.Message))</p>[[
+	]]<p class="error">((MarkdownEncode(Exception.Message) ))</p>[[
 )
 }}
 
