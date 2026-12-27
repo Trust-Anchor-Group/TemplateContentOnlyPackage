@@ -6,7 +6,22 @@ Master: Master.md
 JavaScript: Login.js
 JavaScript: /Events.js
 CSS: /QuickLogin.css
-Neuron: {{GW:=Waher.IoTGateway.Gateway;Domain:=!GW.HasDomain ? (x:=Before(After(GW.GetUrl("/"),"://"),"/");if contains(x,":") and exists(number(after(x,":"))) then "localhost:"+after(x,":") else "localhost") : GW.Domain}}
+Parameter: from
+Neuron: {{
+
+if exists(from) then
+(
+	if !empty(from) and (len(from)>2048 || !(Str(from) like "https?://.+") || !Waher.IoTGateway.LocalContent.IsLocal(from,false)) then
+	(
+		Destroy(from);
+		Waher.Security.LoginMonitor.LoginAuditor.Fail("Invalid from parameter.","",Request.RemoteEndPoint,"HTTP");
+		BadRequest("Invalid from parameter.");
+	);
+
+	Destroy(from)
+);
+
+GW:=Waher.IoTGateway.Gateway;Domain:=!GW.HasDomain ? (x:=Before(After(GW.GetUrl("/"),"://"),"/");if contains(x,":") and exists(number(after(x,":"))) then "localhost:"+after(x,":") else "localhost") : GW.Domain}}
 
 =====================================================================================
 
